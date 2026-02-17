@@ -36,9 +36,11 @@ pip install -r requirements.txt
 chmod +x racktemp.py
 ```
 
-3. Set your Home Assistant API token:
+3. Set your Home Assistant configuration:
 ```bash
 export HASS_API_TOKEN="your_token_here"
+export HASS_URL="your_home_assistant_url"
+export HASS_SENSOR="sensor.your_sensor_name"
 ```
 
 4. Test the script manually:
@@ -53,6 +55,8 @@ python3 racktemp.py
    - `WorkingDirectory=` with your installation path
    - `ExecStart=` with the correct path to racktemp.py
    - `Environment=HASS_API_TOKEN=` with your actual token
+   - `Environment=HASS_URL=` with your Home Assistant URL
+   - `Environment=HASS_SENSOR=` with your sensor name
    - `StandardOutput=` and `StandardError=` paths
 
 2. Create log directory:
@@ -83,7 +87,8 @@ Edit `racktemp.py` to customize:
 
 - `TEMP_ON = 28` - Temperature threshold to turn fans ON (°C)
 - `TEMP_OFF = 25` - Temperature threshold to turn fans OFF (°C)
-- `url` - Your Home Assistant sensor endpoint
+- `HASS_URL` - Your Home Assistant URL (set in environment)
+- `HASS_SENSOR` - Your sensor name (set in environment)
 - `control_usb_port("1-1", "1,2,3,4", state)` - USB hub location and ports
 
 ## Systemd Service File
@@ -100,6 +105,8 @@ User=<username>
 WorkingDirectory=/home/<username>/PiTemp
 ExecStart=/usr/bin/python3 /home/<username>/PiTemp/racktemp.py
 Environment=HASS_API_TOKEN=<insert_your_token_here>
+Environment=HASS_URL=<your_home_assistant_url>
+Environment=HASS_SENSOR=sensor.<your_sensor_name>
 Restart=always
 RestartSec=10
 StandardOutput=append:/home/<username>/PiTemp/log/rack-fan-control.log

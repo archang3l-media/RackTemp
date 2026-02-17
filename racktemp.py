@@ -11,7 +11,7 @@ def control_usb_port(location, ports, state):
     subprocess.run(["uhubctl", "-l", location, "-p", ports, "-a", action], check=True)
 
 
-url = "https://<yourHomeAssistantFQDN>/api/states/sensor.theSensorYouWantToWatch"
+url = f"https://{os.environ['HASS_URL']}/api/states/{os.environ['HASS_SENSOR']}"
 headers = {
     "Authorization": f"Bearer {os.environ['HASS_API_TOKEN']}",
     "content-type": "application/json",

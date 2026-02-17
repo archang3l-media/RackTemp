@@ -9,6 +9,8 @@ User=<username>
 WorkingDirectory=/home/<username>/PiTemp
 ExecStart=/usr/bin/python3 /home/<username>/PiTemp/racktemp.py
 Environment=HASS_API_TOKEN=<insert_your_token_here>
+Environment=HASS_URL=<your_home_assistant_url>
+Environment=HASS_SENSOR=sensor.<your_sensor_name>
 Restart=always
 RestartSec=10
 StandardOutput=append:/home/<username>/PiTemp/log/rack-fan-control.log
