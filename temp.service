@@ -1,0 +1,18 @@
+[Unit]
+Description=Rack Fan Control Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=<username>
+WorkingDirectory=/home/<username>/PiTemp
+ExecStart=/usr/bin/python3 /home/<username>/PiTemp/racktemp.py
+Environment=HASS_API_TOKEN=<insert_your_token_here>
+Restart=always
+RestartSec=10
+StandardOutput=append:/home/<username>/PiTemp/log/rack-fan-control.log
+StandardError=append:/home/<username/PiTemp/log/rack-fan-control.log
+
+[Install]
+WantedBy=multi-user.target
